@@ -30,38 +30,38 @@ export default function Login({ setPage }) {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4">
       {!otpSent ? (
         <Formik
           initialValues={{ email: "" }}
           validationSchema={loginSchema}
           onSubmit={(values) => sendOtp(values.email)}
         >
-          <Form className="bg-white p-6 rounded shadow w-96 space-y-4">
-            <h2 className="text-2xl font-bold">Login</h2>
+          <Form className="bg-white p-6 rounded-lg shadow-md w-full max-w-md space-y-4">
+            <h2 className="text-2xl font-bold text-center">Login</h2>
             <div>
-              <label>Email</label>
+              <label className="block mb-1">Email</label>
               <Field
                 name="email"
                 type="email"
-                className="border p-2 w-full rounded"
+                className="border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <ErrorMessage
                 name="email"
                 component="div"
-                className="text-red-500 text-sm"
+                className="text-red-500 text-sm mt-1"
               />
             </div>
             <button
               type="submit"
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+              className="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700 transition-colors"
             >
               Send OTP
             </button>
-            <p>
+            <p className="text-center text-sm">
               Don't have an account?{" "}
               <span
-                className="text-blue-600 cursor-pointer"
+                className="text-blue-600 cursor-pointer hover:underline"
                 onClick={() => setPage("register")}
               >
                 Register
@@ -74,19 +74,19 @@ export default function Login({ setPage }) {
           initialValues={{ otpInput: "" }}
           onSubmit={(values) => verifyOtp(values.otpInput)}
         >
-          <Form className="bg-white p-6 rounded shadow w-96 space-y-4">
-            <h2 className="text-2xl font-bold">Enter OTP</h2>
+          <Form className="bg-white p-6 rounded-lg shadow-md w-full max-w-md space-y-4">
+            <h2 className="text-2xl font-bold text-center">Enter OTP</h2>
             <div>
               <Field
                 name="otpInput"
                 type="text"
                 placeholder="Enter OTP"
-                className="border p-2 w-full rounded"
+                className="border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-green-500"
               />
             </div>
             <button
               type="submit"
-              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+              className="bg-green-600 text-white px-4 py-2 rounded w-full hover:bg-green-700 transition-colors"
             >
               Verify OTP
             </button>
