@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')).render(
     <RecoilRoot>
       <ProfileProvider>
         <ThemeProvider>
-        <App pageBg/>
+        <App />
         </ThemeProvider>
       </ProfileProvider>
     </RecoilRoot>

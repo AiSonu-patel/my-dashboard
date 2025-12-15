@@ -1,8 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
+// creating the context object
 const ProfileContext = createContext();
 
+// components profile data      children represent nested component
 export const ProfileProvider = ({ children }) => {
+  // profile state
   const [profile, setProfile] = useState({
     name: "",
     email: "",
@@ -11,17 +14,18 @@ export const ProfileProvider = ({ children }) => {
     avatar: ""
   });
 
-  // Load from localStorage
+  // Load profile from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("profile");
     if (saved) setProfile(JSON.parse(saved));
   }, []);
 
-  // Save to localStorage
+  // Save profile to localStorage
   useEffect(() => {
     localStorage.setItem("profile", JSON.stringify(profile));
-  }, [profile]);
+  }, [profile]); // Runs whenever profile changes
 
+  // Updating profile
   const updateProfile = (data) => {
     setProfile(prev => ({ ...prev, ...data }));
   };

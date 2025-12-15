@@ -47,14 +47,14 @@ export default function ProfileEdit() {
       : "bg-gray-100 text-gray-900";
 
   const handleSubmit = (values, { setSubmitting }) => {
-    const reader = new FileReader();
+    const reader = new FileReader(); // browser api to read file
     if (values.avatar) {
-      reader.onloadend = () => {
-        setProfile({ ...values, avatar: reader.result });
+      reader.onloadend = () => { //reader.onloadend triggers after the file is fully read
+        setProfile({ ...values, avatar: reader.result }); // reader.result contains Base64 string of the image
       };
-      reader.readAsDataURL(values.avatar);
+      reader.readAsDataURL(values.avatar); // Base64 string (method)
     } else {
-      setProfile({ ...values, avatar: profile.avatar });
+      setProfile({ ...values, avatar: profile.avatar }); //setProfile updates the profile state
     }
 
     setSubmitting(false);

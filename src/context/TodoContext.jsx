@@ -2,8 +2,10 @@
 import { createContext, useReducer, useEffect } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 
+// create context
 export const TodoContext = createContext();
 
+// action constants
 const ACTIONS = {
   ADD: "ADD",
   TOGGLE: "TOGGLE",
@@ -11,9 +13,11 @@ const ACTIONS = {
   EDIT: "EDIT",
 };
 
+// Reducer Function
 function todoReducer(state, action) {
   switch (action.type) {
     case ACTIONS.ADD:
+      // append new todo (array)
       return [...state, action.payload];
     case ACTIONS.TOGGLE:
       return state.map((todo) =>
@@ -34,15 +38,17 @@ function todoReducer(state, action) {
   }
 }
 
-// ✅ Named export
+// Named export, Provide component
 export function TodoProvider({ children }) {
+  // initial state
   const [storedTodos, setStoredTodos] = useLocalStorage("todos", []);
+  // initial reducer
   const [todos, dispatch] = useReducer(todoReducer, storedTodos || []);
 
   useEffect(() => {
     setStoredTodos(todos);
   }, [todos, setStoredTodos]);
-
+  
   const addTodo = (text) => {
     const newTodo = { id: Date.now(), text, completed: false };
     dispatch({ type: ACTIONS.ADD, payload: newTodo });

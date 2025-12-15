@@ -1,9 +1,6 @@
-// src/context/ProductContext.jsx
 import React, { createContext, useState, useMemo, useCallback } from "react";
 
-/**
- * Simple dummy product list (replace with an API call if needed)
- */
+ // Simple dummy product list (replace with an API call if needed)
 const PRODUCTS = [
   { id: 1, name: "Minimal Laptop", category: "Electronics", price: 999, description: "Thin, fast laptop" },
   { id: 2, name: "Running Shoes", category: "Footwear", price: 120, description: "Comfortable running shoes" },
@@ -27,9 +24,13 @@ const PRODUCTS = [
   { id: 20, name: "Slip-Ons", category: "Footwear", price: 55, description: "Easy slip shoes" },
 ];
 
+// creating context
 export const ProductContext = createContext(null);
 
+// provider component
 export function ProductProvider({ children }) {
+
+  // state variables
   const [products] = useState(PRODUCTS); // static list (could be fetched)
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -44,7 +45,7 @@ export function ProductProvider({ children }) {
     return ["All", ...Array.from(set)];
   }, [products]);
 
-  // filter function (memoized)
+  // filter function (memoized),(expensive)
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
     const min = minPrice === "" ? null : Number(minPrice);
@@ -57,7 +58,7 @@ export function ProductProvider({ children }) {
       if (max !== null && p.price > max) return false;
       return true;
     });
-  }, [products, search, category, minPrice, maxPrice]);
+  }, [products, search, category, minPrice, maxPrice]); // only runs when dependencies change
 
   // pagination calculations
   const totalItems = filtered.length;
